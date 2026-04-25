@@ -5,6 +5,14 @@ export class Map {
   }
 
   generateMap(width, height, tileSize) {
+    this.map = [];
+    for (let x = 0; x < width; x++) {
+      this.map[x] = [];
+      for (let y = 0; y < height; y++) {
+        this.map[x][y] = "empty";
+      }
+    }
+
     const pds = new PoissonDiskSampling({
       shape: [width, height],
       minDistance: 15,
@@ -38,10 +46,12 @@ export class Map {
           var tile;
           if (dist < radius + noise) {
             tile = new Tile(this.scene, x * tileSize, y * tileSize, type);
+            this.map[x][y] = type;
           }
 
-          if(tile != null)
+          if (tile != null) {
             this.tiles.add(tile);
+          }
         }
       }
     });
